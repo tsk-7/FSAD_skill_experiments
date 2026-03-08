@@ -5,13 +5,13 @@ import org.hibernate.cfg.Configuration;
 
 public class HibernateUtil {
 
-private static SessionFactory factory;
+    private static SessionFactory factory;
 
-static {
-factory = new Configuration().configure().buildSessionFactory();
-}
+    static {
+        factory = new Configuration().configure().buildSessionFactory();
+    }
 
-public static SessionFactory getSessionFactory() {
-return factory;
-}
+    public static SessionFactory getSessionFactory() {
+        return factory;
+    }
 }

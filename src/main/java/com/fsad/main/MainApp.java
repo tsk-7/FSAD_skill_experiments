@@ -1,32 +1,50 @@
 package com.fsad.main;
 
 import com.fsad.dao.ProductDAO;
+import com.fsad.dao.ProductHQLDAO;
 import com.fsad.entity.Product;
 
 public class MainApp {
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-ProductDAO dao = new ProductDAO();
+        ProductDAO dao = new ProductDAO();
 
-// Insert multiple products
-Product p1 = new Product("Laptop","Dell i5",50000,10);
-Product p2 = new Product("Mobile","Samsung",20000,20);
-Product p3 = new Product("Headphones","Sony",3000,15);
+        // Insert products
+        dao.insertProduct(new Product("Laptop","Electronics",50000,10));
+        dao.insertProduct(new Product("Mobile","Electronics",20000,20));
+        dao.insertProduct(new Product("Headphones","Accessories",3000,15));
+        dao.insertProduct(new Product("Keyboard","Accessories",1500,12));
+        dao.insertProduct(new Product("Mouse","Accessories",800,18));
+        dao.insertProduct(new Product("Monitor","Electronics",12000,7));
+        dao.insertProduct(new Product("Printer","Office",9000,5));
+        dao.insertProduct(new Product("Tablet","Electronics",25000,9));
 
-dao.insertProduct(p1);
-dao.insertProduct(p2);
-dao.insertProduct(p3);
+        ProductHQLDAO hql = new ProductHQLDAO();
 
-// Retrieve product
-Product result = dao.getProduct(1);
-System.out.println("Product Name: " + result.getName());
+        System.out.println("Price Ascending");
+        hql.sortPriceAsc();
 
-// Update price
-dao.updateProduct(1,55000);
+        System.out.println("Price Descending");
+        hql.sortPriceDesc();
 
-// Delete discontinued product
-dao.deleteProduct(3);
+        System.out.println("Quantity Highest");
+        hql.sortQuantity();
 
-}
+        System.out.println("First 3 Products");
+        hql.firstThree();
+
+        System.out.println("Next 3 Products");
+        hql.nextThree();
+
+        hql.countProducts();
+
+        hql.minMaxPrice();
+
+        hql.groupByDescription();
+
+        hql.priceRange();
+
+        hql.likeQueries();
+    }
 }
